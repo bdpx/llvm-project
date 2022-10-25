@@ -184,6 +184,7 @@ static std::tuple<ELFKind, uint16_t, uint8_t> parseEmulation(Ctx &ctx,
           .Case("elf64loongarch", {ELF64LEKind, EM_LOONGARCH})
           .Case("elf64_s390", {ELF64BEKind, EM_S390})
           .Case("hexagonelf", {ELF32LEKind, EM_HEXAGON})
+          .Case("elf64_postrisc", {ELF64LEKind, EM_POSTRISC})
           .Default({ELFNoneKind, EM_NONE});
 
   if (ret.first == ELFNoneKind)
@@ -1964,6 +1965,7 @@ static void setConfigs(Ctx &ctx, opt::InputArgList &args) {
   ctx.arg.isRela = getZFlag(
       args, "rela", "rel",
       is_contained({EM_AARCH64, EM_AMDGPU, EM_HEXAGON, EM_LOONGARCH, EM_PPC,
+                    EM_POSTRISC,
                     EM_PPC64, EM_RISCV, EM_S390, EM_SPARCV9, EM_X86_64},
                    ctx.arg.emachine));
 
