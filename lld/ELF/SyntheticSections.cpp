@@ -1305,6 +1305,9 @@ std::vector<std::pair<int32_t, uint64_t>> DynamicSection::computeContents() {
     case EM_SPARCV9:
       addInSec(DT_PLTGOT, *ctx.in.plt);
       break;
+    case EM_POSTRISC:
+      addInSec(DT_PLTGOT, *ctx.in.plt);
+      break;
     case EM_AARCH64:
       if (llvm::find_if(ctx.in.relaPlt->relocs, [&ctx = ctx](
                                                     const DynamicReloc &r) {
