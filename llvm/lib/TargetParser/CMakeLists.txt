@@ -16,6 +16,7 @@ add_llvm_component_library(LLVMTargetParser
   LoongArchTargetParser.cpp
   NVPTXTargetParser.cpp
   PISATargetParser.cpp
+  PostriscTargetParser.cpp
   PPCTargetParser.cpp
   RISCVISAInfo.cpp
   RISCVTargetParser.cpp
