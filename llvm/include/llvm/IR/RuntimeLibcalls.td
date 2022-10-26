@@ -116,6 +116,7 @@ def IsMIPS32 : LibcallPredicate<[{TT.isMIPS32()}]>;
 def IsMipsR6 : LibcallPredicate<[{TT.getSubArch() == Triple::MipsSubArch_r6}]>;
 def IsLoongArch : LibcallPredicate<[{TT.isLoongArch()}]>;
 def IsLoongArch64 : LibcallPredicate<[{TT.isLoongArch64()}]>;
+def IsPostrisc : LibcallPredicate<[{TT.isPostrisc()}]>;
 def IsVE : LibcallPredicate<[{TT.isVE()}]>;
 def IsBPF : LibcallPredicate<[{TT.isBPF()}]>;
 def IsArchCSKY : LibcallPredicate<[{TT.getArch() == Triple::csky}]>;
@@ -5337,6 +5338,7 @@ def : LibraryExclusion<"libm", isWasm, [sincos, sincosf, sincosl]>;
 // TODO: Should make every target explicit.
 def isDefaultLibcallArch : RuntimeLibcallAvailability<
   (any_of IsMIPS, IsLoongArch, IsVE, IsBPF, IsArchCSKY, IsArchArc, IsArchM68k,
+          IsPostrisc,
           IsArchXtensa, (all_of IsSystemZ, (not IsOSzOS)))>;
 
 
