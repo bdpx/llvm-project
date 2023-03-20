@@ -1672,6 +1672,7 @@ CIRGenCXXABI *clang::CIRGen::CreateCIRGenItaniumCXXABI(CIRGenModule &cgm) {
   case TargetCXXABI::GenericItanium:
   case TargetCXXABI::GenericAArch64:
   case TargetCXXABI::GenericMIPS:
+  case TargetCXXABI::GenericPostrisc:
     return new CIRGenItaniumCXXABI(cgm);
 
   // For IR-generation purposes, there's no significant difference between the
